@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN ACCESS // Hacker OSINT</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+    <main class="login-container">
+        <div class="login-box">
+            
+            <header class="login-header">
+                <h1>ADMIN ACCESS</h1>
+                <p class="subtitle">MY BLOG // Hacker OSINT</p>
+            </header>
+
+            
+            <div class="login-form">
+                
+                <div class="input-group">
+                    <label for="email">USERNAME</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="admin@blogcito.com" 
+                        required 
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">PASSWORD</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        placeholder="********" 
+                        required 
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                
+                <button type="button" id="loginBtn" class="btn-submit">INICIAR SESIÓN</button>
+
+            </div>
+
+            
+            <div id="error" class="error-message" role="alert"></div>
+
+        </div>
+    </main>
+
+    
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

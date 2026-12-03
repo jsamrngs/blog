@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MY BLOG // Hacker OSINT</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- W3.CSS -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+
+  <!-- Tipografía moderna -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap">
+
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<div class="w3-content" style="max-width:1400px">
+
+  <!-- Header -->
+  <header class="w3-container w3-center w3-padding-32"> 
+    <h1><b>MY BLOG // OSINT LAB</b></h1>
+    <p>Bienvenido al laboratorio de <span class="w3-tag">V</span></p>
+  </header>
+
+  <!-- Grid -->
+  <div class="w3-row">
+
+    <!-- Blog entries -->
+    <!-- Blog entries (Dinámico desde Firestore) -->
+    <div class="w3-col l8 s12" id="posts-container">
+      <div class="w3-card-4 w3-margin w3-white w3-padding-24 w3-center">
+        <p>// Cargando transmisiones desde el servidor...</p>
+      </div>
+    </div>
+    <!-- END BLOG ENTRIES -->
+
+    <!-- Sidebar -->
+    <div class="w3-col l4">
+
+      <!-- About Card -->
+      <div class="w3-card w3-margin w3-margin-top">
+        <img src="images/Gemini_Generated_Image_ye4bgiye4bgiye4b.png" style="width:100%">
+        <div class="w3-container w3-white">
+          <h4><b>V</b></h4>
+          <p>Ing. Informático, investigador, entusiasta de la seguridad informática y del análisis OSINT.</p>
+        </div>
+      </div>
+      <hr>
+
+      <!-- Popular Posts -->
+      <div class="w3-card w3-margin">
+        <div class="w3-container w3-padding">
+          <h4>// Post Sugeridos</h4>
+        </div>
+        <ul class="w3-ul w3-hoverable w3-white">
+
+          <li class="w3-padding-16">
+            <img src="images/open-source-intelligence-OSINT.png" class="w3-left w3-margin-right" style="width:50px">
+            <span class="w3-large">Docker y OSINT</span><br>
+            <a href="/post/post13-07.html"><span>Leer</span></a>
+          </li>
+
+          <li class="w3-padding-16">
+            <img src="images/vif.jpg" class="w3-left w3-margin-right" style="width:50px">
+            <span class="w3-large">Personas Inhabilitadas</span><br>
+            <a href="https://jsamrngs.github.io/inhabilitados/"><span>Leer</span></a>
+          </li>
+
+          <li class="w3-padding-16">
+            <img src="images/diferencias-deep-web-dark-web.png" class="w3-left w3-margin-right" style="width:50px">
+            <span class="w3-large">La Nueva Dark web</span><br>
+            <a href="/post/post14-07.html"><span>Leer</span></a>
+          </li>
+          
+<!--          <li class="w3-padding-16">
+            <img src="images/rock.jpg
+          <li class="w3-padding-16 w3-hide-medium w3-hide-small">
+            <img src="images/rock.jpg" class="w3-left w3-margin-right" style="width:50px">
+            <span class="w3-large">Mingsum</span><br>
+            <span>Lorem ipsum dipsum</span>
+          </li>
+
+        </ul>
+      </div>
+      <hr>
+
+    </div>
+    <!-- END Sidebar -->
+
+  </div>
+  <!-- END Grid -->
+
+</div>
+
+<!-- Footer -->
+<footer class="w3-container w3-padding-32 w3-margin-top">
+  <button id="btn-prev" class="w3-button w3-disabled w3-padding-large w3-margin-bottom">« Volver</button>
+  <button id="btn-next" class="w3-button w3-padding-large w3-margin-bottom">Siguiente »</button>
+</footer>
+
+<script type="module" src="js/blog.js"></script>
+</body>
+
+</body>
+</html>

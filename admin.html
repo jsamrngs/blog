@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PANEL ADMIN // Hacker OSINT</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap">
+    <style>
+        :root {
+            --bg-dark: #0a0e14;
+            --panel-bg: #11161f;
+            --neon-green: #00ff41;
+            --neon-dim: rgba(0, 255, 65, 0.2);
+            --text-main: #e6edf3;
+            --text-muted: #8b949e;
+            --danger: #ff4d4d;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--neon-green);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        h1 { color: var(--neon-green); font-size: 1.4rem; }
+        .user-info { font-size: 0.85rem; color: var(--text-muted); }
+        .btn {
+            background: transparent;
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            padding: 0.5rem 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn:hover { background: var(--neon-green); color: var(--bg-dark); font-weight: bold; }
+        .btn-danger { color: var(--danger); border-color: var(--danger); padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+        .btn-danger:hover { background: var(--danger); color: #fff; }
+        .card {
+            background: var(--panel-bg);
+            border: 1px solid var(--neon-dim);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+        }
+        .card h2 { color: var(--neon-green); font-size: 1.1rem; margin-bottom: 1.2rem; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { display: block; font-size: 0.8rem; color: var(--neon-green); margin-bottom: 0.4rem; }
+        input, select, textarea {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid #30363d;
+            color: var(--text-main);
+            padding: 0.7rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--neon-green);
+        }
+        textarea { resize: vertical; min-height: 180px; }
+        #mensajeEstado { margin-top: 1rem; font-size: 0.9rem; color: var(--neon-green); }
+        .post-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #21262d;
+        }
+        .post-item:last-child { border-bottom: none; }
+        .badge {
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border: 1px solid var(--neon-green);
+            margin-left: 0.5rem;
+        }
+        .badge.borrador { border-color: #d29922; color: #d29922; }
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1>// ADMIN_PANEL :: OSINT_LAB</h1>
+            <span id="usuario" class="user-info">Verificando credenciales...</span>
+        </div>
+        <div>
+            <a href="index.html" class="btn" style="text-decoration:none; margin-right: 0.5rem;">Ver Blog</a>
+            <button type="button" id="logoutBtn" class="btn">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <!-- Formulario de creación -->
+    <section class="card">
+        <h2>+ NUEVA ENTRADA</h2>
+        <form id="postForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="titulo">TÍTULO DEL ARTÍCULO *</label>
+                    <input type="text" id="titulo" placeholder="Ej: Reconocimiento pasivo con Shodan" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="slug">SLUG (URL AMIGABLE) *</label>
+                    <input type="text" id="slug" placeholder="reconocimiento-pasivo-shodan" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoria">CATEGORÍA</label>
+                    <input type="text" id="categoria" value="OSINT" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="autor">AUTOR</label>
+                    <input type="text" id="autor" value="V" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="portada">URL DE IMAGEN / PORTADA</label>
+                    <input type="text" id="portada" value="images/open-source-intelligence-OSINT.png" placeholder="images/foto.png o https://...">
+                </div>
+
+                <div class="form-group">
+                    <label for="estado">ESTADO DE PUBLICACIÓN</label>
+                    <select id="estado">
+                        <option value="publicado">Publicado (Visible en el blog)</option>
+                        <option value="borrador">Borrador (Oculto)</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="extracto">EXTRACTO (RESUMEN CORTO PARA LA TARJETA) *</label>
+                    <input type="text" id="extracto" placeholder="Breve descripción que aparecerá en la página principal..." required>
+                </div>
+
+                <div class="form-group full">
+                    <label for="contenido">CONTENIDO DEL POST (SOPORTA HTML BÁSICO O TEXTO) *</label>
+                    <textarea id="contenido" placeholder="Escribe aquí tu investigación, comandos, análisis..." required></textarea>
+                </div>
+            </div>
+
+            <button type="submit" id="guardarBtn" class="btn">PUBLICAR EN FIRESTORE</button>
+            <div id="mensajeEstado"></div>
+        </form>
+    </section>
+
+    <!-- Listado de posts creados -->
+    <section class="card">
+        <h2>// ENTRADAS EN BASE DE DATOS</h2>
+        <div id="listaPosts">Cargando registros...</div>
+    </section>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

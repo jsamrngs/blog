@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Cargando artículo... // Hacker OSINT</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="w3-content" style="max-width:900px; padding-top: 2rem;">
+
+  <div class="w3-margin">
+    <a href="index.html" class="w3-button w3-border">« Volver al inicio</a>
+  </div>
+
+  <article id="post-detalle" class="w3-card-4 w3-margin w3-white w3-padding-24">
+    <p>// Descifrando artículo...</p>
+  </article>
+
+</div>
+
+<script type="module">
+  import { db } from "./js/firebase.js";
+  import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get("slug");
+  const contenedor = document.getElementById("post-detalle");
+
+  async function cargarPostIndividual() {
+    if (!slug) {
+      contenedor.innerHTML = "<h3>Error 404: No se especificó ningún artículo.</h3>";
+      return;
+    }
+
+    try {
+      const q = query(collection(db, "posts"), where("slug", "==", slug));
+      const snapshot = await getDocs(q);
+
+      if (snapshot.empty) {
+        contenedor.innerHTML = "<h3>Error 404: Artículo no encontrado.</h3>";
+        return;
+      }
+
+      const post = snapshot.docs[0].data();
+      document.title = `${post.titulo} // Hacker OSINT`;
+
+      let fechaTexto = "";
+      if (post.fecha && post.fecha.toDate) {
+        fechaTexto = post.fecha.toDate().toLocaleDateString("es-CL");
+      }
+
+      // Convierte saltos de línea en párrafos si escribes texto plano
+      const contenidoFormateado = post.contenido.includes("<")
+        ? post.contenido
+        : post.contenido.split("\n").map(p => `<p>${p}</p>`).join("");
+
+      contenedor.innerHTML = `
+        <img src="${post.portada || 'images/open-source-intelligence-OSINT.png'}" alt="${post.titulo}" style="max-width: 140px; margin-bottom: 1rem;">
+        <h1><b>${post.titulo}</b></h1>
+        <p class="w3-opacity">Por <b>${post.autor}</b> | Categoría: <span class="w3-tag">${post.categoria}</span> | ${fechaTexto}</p>
+        <hr>
+        <div class="post-body" style="line-height: 1.8;">
+          ${contenidoFormateado}
+        </div>
+      `;
+    } catch (error) {
+      console.error(error);
+      contenedor.innerHTML = "<p>Error al cargar el artículo.</p>";
+    }
+  }
+
+  cargarPostIndividual();
+</script>
+
+</body>
+
+<style>
+    .post-body img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5rem auto;
+    border: 1px solid #30363d;
+    border-radius: 4px;
+}
+</style>
+</html>
+
